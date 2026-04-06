@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Электронная Визитка</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="images/fovicoin.svg" type="image/svg+xml">
+</head>
+<body class="lock-scroll">
+    <!-- Анимация загрузки: эмблема Красного Креста по центру -->
+    <div id="loading-screen" class="loading-screen" aria-busy="true" aria-label="Загрузка">
+        <div class="loading-cross-wrap">
+            <svg class="loading-cross" viewBox="0 0 100 100" role="img" aria-hidden="true" focusable="false">
+                <rect class="loading-cross-arm loading-cross-arm--v" x="38" y="15" width="24" height="70" rx="2"/>
+                <rect class="loading-cross-arm loading-cross-arm--h" x="15" y="38" width="70" height="24" rx="2"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <main id="main-content" class="main-content hidden">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="container">
+                <div class="profile-section">
+                    <div class="profile-head-row">
+                        <div class="profile-image profile-image--square">
+                            <img src="images/profile1.jpg" alt="Фото профиля" id="profile-photo">
+                        </div>
+                        <h1 class="name-stack" id="full-name">
+                            <span class="name-line name-line--given" id="name-given">Любовь</span>
+                            <span class="name-line name-line--family" id="name-family">Смирнова</span>
+                        </h1>
+                    </div>
+                    <div class="profile-header-actions">
+                        <button type="button" class="medical-card-btn" id="medical-card-btn">МЕДИЦИНСКАЯ КАРТА</button>
+                        <a href="tel:112" class="medical-card-btn medical-card-btn--112" aria-label="Позвонить на единый номер экстренных служб 112">ВЫЗВАТЬ СКОРУЮ</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Кнопка контактов родственников -->
+        <section class="save-contact-section">
+            <div class="container">
+                <button type="button" class="save-contact-btn" id="relatives-open-btn">КОНТАКТЫ РОДСТВЕННИКОВ</button>
+            </div>
+        </section>
+
+        <!-- Моя информация -->
+        <section class="contact-section">
+            <div class="container">
+                <h2>МОЯ ИНФОРМАЦИЯ</h2>
+                <div class="contact-grid">
+                    <div class="contact-item contact-item--static">
+                        <i class="fas fa-user"></i>
+                        <div class="contact-details vitals-plain">
+                            <div class="vitals-plain-rows">
+                                <div class="vitals-plain-row">
+                                    <span class="vitals-plain-label">Дата рождения</span>
+                                    <span class="vitals-plain-value" id="contact-birth-line">07.10.2001</span>
+                                </div>
+                                <div class="vitals-plain-row">
+                                    <span class="vitals-plain-label">Рост</span>
+                                    <span class="vitals-plain-value" id="contact-height">150 см</span>
+                                </div>
+                                <div class="vitals-plain-row">
+                                    <span class="vitals-plain-label">Вес</span>
+                                    <span class="vitals-plain-value" id="contact-weight">60 кг</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-item" data-action="copy-oms" role="button" tabindex="0" aria-label="Скопировать номер полиса ОМС">
+                        <i class="fas fa-file-medical"></i>
+                        <div class="contact-details">
+                            <span class="label">Полис ОМС</span>
+                            <span id="contact-oms">55-301-344489</span>
+                        </div>
+                    </div>
+                    <div class="contact-item" data-action="map" role="button" tabindex="0" aria-label="Открыть адрес на карте">
+                        <i class="fas fa-home"></i>
+                        <div class="contact-details">
+                            <span class="label">Адрес проживания</span>
+                            <span id="contact-residence">г. Москва, ул. Новочерёмушкинский проезд, д. 5, кв. 301</span>
+                        </div>
+                    </div>
+                    <div class="contact-item" data-action="map-work" role="button" tabindex="0" aria-label="Открыть на карте: место работы">
+                        <i class="fas fa-hands-helping"></i>
+                        <div class="contact-details">
+                            <span class="label">Место работы</span>
+                            <span id="contact-workplace">Российский красный крест</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        
+
+        <!-- Памятки первой помощи -->
+        <section class="social-section social-section--first-aid">
+            <div class="container">
+                <h2 class="section-heading-first-aid">ПАМЯТКИ ПЕРВОЙ ПОМОЩИ</h2>
+                <div class="contact-grid first-aid-grid" id="social-container">
+                    <button type="button" class="contact-item first-aid-link" data-first-aid="ambulance" aria-haspopup="dialog">
+                        <i class="fas fa-ambulance" aria-hidden="true"></i>
+                        <div class="contact-details">
+                            <span>Вызов скорой помощи</span>
+                        </div>
+                    </button>
+                    <button type="button" class="contact-item first-aid-link" data-first-aid="unconscious" aria-haspopup="dialog">
+                        <i class="fas fa-user-injured" aria-hidden="true"></i>
+                        <div class="contact-details">
+                            <span>Помощь человеку без сознания</span>
+                        </div>
+                    </button>
+                    <button type="button" class="contact-item first-aid-link" data-first-aid="bleeding" aria-haspopup="dialog">
+                        <i class="fas fa-band-aid" aria-hidden="true"></i>
+                        <div class="contact-details">
+                            <span>Помощь при кровотечении</span>
+                        </div>
+                    </button>
+                    <button type="button" class="contact-item first-aid-link" data-first-aid="cpr" aria-haspopup="dialog">
+                        <i class="fas fa-heartbeat" aria-hidden="true"></i>
+                        <div class="contact-details">
+                            <span>Сердечно-лёгочная реанимация</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- Футер -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2026 Электронная визитка. Российский Красный Крест. Все права защищены.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Медицинская карта -->
+    <div id="medical-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="medical-modal-headline" aria-hidden="true" hidden>
+        <div class="modal-panel modal-panel--medical">
+            <button type="button" class="modal-close" id="medical-modal-close" aria-label="Закрыть окно">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <div class="modal-panel-inner">
+                <p class="medical-modal-eyebrow" id="medical-modal-eyebrow"></p>
+                <h2 id="medical-modal-headline" class="medical-modal-headline"></h2>
+                <section class="medical-modal-block" aria-labelledby="medical-first-aid-heading">
+                    <h3 id="medical-first-aid-heading" class="medical-modal-subtitle"></h3>
+                    <ol id="medical-first-aid-list" class="medical-first-aid-list"></ol>
+                </section>
+                <section id="medical-allergies-section" class="medical-modal-block medical-modal-block--allergies" aria-labelledby="medical-allergies-heading">
+                    <div class="allergy-compact">
+                        <h3 id="medical-allergies-heading" class="allergy-compact-heading">Аллергии</h3>
+                        <div id="medical-allergies-list" class="allergy-compact-rows"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Памятка первой помощи (пошагово) -->
+    <div id="first-aid-memo-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="first-aid-memo-title" aria-hidden="true">
+        <div class="modal-panel modal-panel--first-aid-memo">
+            <button type="button" class="modal-close" id="first-aid-memo-close" aria-label="Закрыть окно">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <div class="modal-panel-inner modal-panel-inner--first-aid-memo">
+                <p class="first-aid-memo-eyebrow">Памятка первой помощи</p>
+                <h2 id="first-aid-memo-title" class="first-aid-memo-title"></h2>
+                <p id="first-aid-memo-lead" class="first-aid-memo-lead" hidden></p>
+                <ol id="first-aid-memo-steps" class="first-aid-memo-steps"></ol>
+                <p class="first-aid-memo-disclaimer">Материал носит просветительский характер и не заменяет очное обучение. При угрозе жизни и здоровью звоните <strong>112</strong> или <strong>103</strong>.</p>
+                <p id="first-aid-memo-source" class="first-aid-memo-source" hidden></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Контакты родственников -->
+    <div id="relatives-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="relatives-modal-title" aria-hidden="true">
+        <div class="modal-panel">
+            <button type="button" class="modal-close" id="relatives-modal-close" aria-label="Закрыть окно">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <div class="modal-panel-inner">
+                <h2 id="relatives-modal-title" class="relatives-modal-title"></h2>
+                <div id="relatives-modal-list" class="relatives-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
